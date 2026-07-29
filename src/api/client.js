@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+// VITE_API_URL is set in Render's environment variables for the real
+// deployed backend; falls back to localhost for local development, so
+// nothing changes about how you run this on your own laptop.
 const client = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
 });
 
 // Attach the saved token (if any) to every request automatically, so
